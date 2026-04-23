@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Skräddarsydd introduktionsutbildning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,30..100&family=Public+Sans:wght@300..700&display=swap" />
+<style>
+  :root {
+    --bg: #f3ede2;
+    --bg-soft: #efe7d6;
+    --paper: #fbf8f1;
+    --ink: #1a2b2a;
+    --ink-soft: #40534f;
+    --ink-mute: #7a8985;
+    --rule: #d8cdba;
+    --rule-soft: #e6dcc8;
+    --primary: #1f4d47;
+    --primary-deep: #122e2a;
+    --accent: #c55a36;
+    --accent-soft: #e8b89c;
+    --flag-yes: #8a3a1f;
+    --flag-no: #2f5a4a;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-weight: 380;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 15% 0%, rgba(255,255,255,0.55), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(197,90,54,0.08), transparent 60%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .grain {
+    pointer-events: none;
+    position: fixed; inset: 0; z-index: 0;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 64px 40px 120px;
+  }
+
+  /* Header */
+  header.masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 44px;
+  }
+  .eyebrow {
+    font-family: 'Public Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+  }
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    font-weight: 340;
+    font-size: clamp(36px, 5.2vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--primary-deep);
+    margin: 0;
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .masthead aside {
+    font-size: 13px;
+    color: var(--ink-soft);
+    max-width: 260px;
+    text-align: right;
+    line-height: 1.5;
+  }
+  .masthead aside strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 360px;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .wrap { padding: 36px 20px 80px; }
+    header.masthead { grid-template-columns: 1fr; }
+    .masthead aside { text-align: left; max-width: none; }
+    .layout { grid-template-columns: 1fr; gap: 32px; }
+    .panel { position: static !important; }
+  }
+
+  /* Form */
+  form.questions {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .section-label {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 14, "SOFT" 50;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding: 24px 0 12px;
+    border-bottom: 1px solid var(--rule-soft);
+    margin-bottom: 8px;
+  }
+  .section-label:first-child { padding-top: 0; }
+
+  .field {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 24px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--rule-soft);
+    transition: background 0.2s;
+  }
+  .field:last-child { border-bottom: none; }
+  .field:hover { background: rgba(255,255,255,0.3); }
+
+  .field label.q {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 450;
+    letter-spacing: -0.005em;
+  }
+  .field .hint {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-mute);
+    font-weight: 400;
+    margin-top: 2px;
+    letter-spacing: 0;
+  }
+
+  .field .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: 2px;
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  select, input[type="number"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 450;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 9px 36px 9px 12px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%231f4d47' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  input[type="number"] {
+    background-image: none;
+    padding-right: 12px;
+    cursor: text;
+    max-width: 120px;
+  }
+  select:focus, input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(31,77,71,0.12);
+    background-color: #fff;
+  }
+  select.empty { color: var(--ink-mute); font-style: italic; }
+
+  /* Result panel */
+  .panel {
+    position: sticky;
+    top: 32px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 32px 28px 24px;
+    box-shadow:
+      0 1px 0 rgba(0,0,0,0.02),
+      0 20px 40px -20px rgba(26,43,42,0.15);
+  }
+  .panel-eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-eyebrow::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    box-shadow: 0 0 0 3px rgba(197,90,54,0.2);
+  }
+
+  .result-main {
+    margin-bottom: 24px;
+  }
+  .result-main .label {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 14";
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 0.01em;
+    margin-bottom: 2px;
+  }
+  .result-main .value {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-weight: 360;
+    font-size: 96px;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--primary-deep);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    transition: color 0.25s;
+  }
+  .result-main .value .unit {
+    font-family: 'Public Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink-mute);
+    text-transform: lowercase;
+  }
+  .result-main .value.pulse {
+    animation: pulse 0.4s ease-out;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); color: var(--primary-deep); }
+    40% { transform: scale(1.04); color: var(--accent); }
+    100% { transform: scale(1); color: var(--primary-deep); }
+  }
+
+  .flag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    background: var(--bg-soft);
+    border-radius: 3px;
+    margin-bottom: 24px;
+  }
+  .flag-row .flag-label {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 450;
+  }
+  .flag-row .flag-value {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 48;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .flag-row.yes .flag-value { color: var(--flag-yes); }
+  .flag-row.no .flag-value { color: var(--flag-no); }
+  .flag-row .flag-value::before {
+    content: "— ";
+    opacity: 0.5;
+  }
+
+  .breakdown {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 16px;
+  }
+  .breakdown h4 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 14";
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    margin: 0 0 10px;
+  }
+  .breakdown ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .breakdown li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+    border-bottom: 1px dotted var(--rule-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .breakdown li:last-child { border-bottom: none; }
+  .breakdown li.zero { color: var(--ink-mute); opacity: 0.55; }
+  .breakdown li .pts {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .breakdown li.zero .pts { color: var(--ink-mute); font-weight: 400; }
+
+  .actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 8px;
+  }
+  button.reset, button.print {
+    flex: 1;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 9px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.reset:hover, button.print:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(31,77,71,0.04);
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  footer .mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .grain { display: none; }
+    .panel { position: static; box-shadow: none; break-inside: avoid; }
+    button { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Introduktionskalkylator</div>
+      <h1 class="title">Skräddarsydd<br><em>introduktionsutbildning</em></h1>
+    </div>
+    <aside>
+      <strong>Beräkningsverktyg</strong>
+      Fyll i medarbetarens bakgrund nedan för att beräkna antal introduktionsdagar och om personen är högerstolskandidat.
+    </aside>
+  </header>
+
+  <div class="layout">
+
+    <form class="questions" id="form" autocomplete="off">
+
+      <div class="section-label">Bakgrund</div>
+
+      <div class="field">
+        <label class="q" for="f-kompetens">Kompetens
+          <span class="hint">Yrkesroll vid anställningstillfället</span>
+        </label>
+        <select id="f-kompetens" name="kompetens">
+          <option value="Ambulanssjukvårdare">Ambulanssjukvårdare</option>
+          <option value="Sjuksköterska">Sjuksköterska</option>
+          <option value="Specialistsjuksköterska" selected>Specialistsjuksköterska</option>
+          <option value="Ambulanssjuksköterska">Ambulanssjuksköterska</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-ambulans">Erfarenhet ambulans
+          <span class="hint">Tidigare arbete inom ambulanssjukvård</span>
+        </label>
+        <select id="f-ambulans" name="ambulans">
+          <option value="Ja">Ja</option>
+          <option value="Nej" selected>Nej</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-stockholm">Erfarenhet av Stockholm
+          <span class="hint">Kännedom om regionens geografi och rutiner</span>
+        </label>
+        <select id="f-stockholm" name="stockholm">
+          <option value="Nej" selected>Nej</option>
+          <option value="Ja - låg kännedom">Ja – låg kännedom</option>
+          <option value="Ja - god kännedom">Ja – god kännedom</option>
+        </select>
+      </div>
+
+      <div class="section-label">Utbildningar &amp; certifieringar</div>
+
+      <div class="field">
+        <label class="q" for="f-blaljus">Körutbildning blåljus</label>
+        <select id="f-blaljus" name="blaljus">
+          <option value="Genomförd" selected>Genomförd</option>
+          <option value="Ingen">Ingen</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-rakel">Rakel</label>
+        <select id="f-rakel" name="rakel">
+          <option value="Erfaren" selected>Erfaren</option>
+          <option value="Ingen">Ingen</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-frapp">FRAPP</label>
+        <select id="f-frapp" name="frapp">
+          <option value="Erfaren">Erfaren</option>
+          <option value="Ingen" selected>Ingen</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-ahlr">A-HLR</label>
+        <select id="f-ahlr" name="ahlr">
+          <option value="Genomförd" selected>Genomförd</option>
+          <option value="Ingen">Ingen</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-cbrne">CBRNE</label>
+        <select id="f-cbrne" name="cbrne">
+          <option value="Genomförd" selected>Genomförd</option>
+          <option value="Ingen">Ingen</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-ps">PS</label>
+        <select id="f-ps" name="ps">
+          <option value="Genomförd" selected>Genomförd</option>
+          <option value="Ingen">Ingen</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q" for="f-pdv">PDV</label>
+        <select id="f-pdv" name="pdv">
+          <option value="Genomförd">Genomförd</option>
+          <option value="Ingen" selected>Ingen</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="q">Generella direktiv
+          <span class="hint">Alltid del av introduktionen<span class="badge">Obligatorisk</span></span>
+        </label>
+        <div style="font-size:14px; color:var(--ink-soft); font-style:italic;">+1 dag</div>
+      </div>
+
+      <div class="section-label">Övrigt</div>
+
+      <div class="field">
+        <label class="q" for="f-inskolning">Inskolning
+          <span class="hint">Antal dagar bredvid erfaren kollega</span>
+        </label>
+        <input type="number" id="f-inskolning" name="inskolning" min="0" max="30" step="1" value="3" />
+      </div>
+
+    </form>
+
+    <aside class="panel" aria-live="polite">
+      <div class="panel-eyebrow">Sammanställning</div>
+
+      <div class="result-main">
+        <div class="label">Antal introduktionsdagar</div>
+        <div class="value" id="out-days">
+          <span id="out-days-num">0</span>
+          <span class="unit">dagar</span>
+        </div>
+      </div>
+
+      <div class="flag-row" id="out-flag-row">
+        <span class="flag-label">Högerstolskandidat</span>
+        <span class="flag-value" id="out-flag">–</span>
+      </div>
+
+      <div class="breakdown">
+        <h4>Specifikation</h4>
+        <ul id="out-breakdown"></ul>
+      </div>
+
+      <div class="actions">
+        <button class="reset" type="button" id="btn-reset">Återställ</button>
+        <button class="print" type="button" id="btn-print">Skriv ut</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer>
+    <span>Baserat på manuellt beräkningsunderlag från ambulanssjukvården.</span>
+    <span class="mark">introcalc</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+
+  const fields = ['kompetens','ambulans','stockholm','blaljus','rakel','frapp','ahlr','cbrne','ps','pdv','inskolning'];
+
+  function read() {
+    const v = {};
+    for (const f of fields) {
+      const el = $('f-' + f);
+      v[f] = el.type === 'number' ? (parseInt(el.value, 10) || 0) : el.value;
+    }
+    return v;
+  }
+
+  function compute(v) {
+    // Högerstolsregler (påverkar INTE totalen enligt Excel-modellen)
+    const noAmbulans = v.ambulans === 'Nej' ? 1 : 0;
+    const noBlaljus  = v.blaljus  === 'Ingen' ? 1 : 0;
+
+    // Stockholm-bonus: ambulanserfaren men saknar/låg kännedom om Stockholm
+    const sthlmBonus = (v.ambulans === 'Ja' &&
+                        (v.stockholm === 'Nej' || v.stockholm === 'Ja - låg kännedom'))
+                       ? 2 : 0;
+
+    const rakel  = v.rakel  === 'Ingen' ? 1 : 0;
+    const frapp  = v.frapp  === 'Ingen' ? 1 : 0;
+    const ahlr   = v.ahlr   === 'Ingen' ? 1 : 0;
+    const cbrne  = v.cbrne  === 'Ingen' ? 2 : 0;
+    const ps     = v.ps     === 'Ingen' ? 2 : 0;
+    const pdv    = v.pdv    === 'Ingen' ? 1 : 0;
+    const genDir = 1;
+    const insk   = Math.max(0, v.inskolning || 0);
+
+    const total = rakel + frapp + ahlr + cbrne + ps + pdv + genDir + insk + sthlmBonus;
+
+    const hogerstol = (noAmbulans === 1 || noBlaljus === 1) ? 'Ja' : 'Nej';
+
+    const breakdown = [
+      { k: 'Stockholm-bonus',          pts: sthlmBonus },
+      { k: 'Rakel',                    pts: rakel },
+      { k: 'FRAPP',                    pts: frapp },
+      { k: 'A-HLR',                    pts: ahlr },
+      { k: 'CBRNE',                    pts: cbrne },
+      { k: 'PS',                       pts: ps },
+      { k: 'PDV',                      pts: pdv },
+      { k: 'Generella direktiv',       pts: genDir },
+      { k: 'Inskolning',               pts: insk },
+    ];
+
+    return { total, hogerstol, breakdown };
+  }
+
+  let lastTotal = null;
+  function render() {
+    const v = read();
+    const r = compute(v);
+
+    const numEl = $('out-days-num');
+    numEl.textContent = r.total;
+    if (lastTotal !== null && lastTotal !== r.total) {
+      const box = $('out-days');
+      box.classList.remove('pulse');
+      void box.offsetWidth;
+      box.classList.add('pulse');
+    }
+    lastTotal = r.total;
+
+    const flagEl = $('out-flag');
+    const flagRow = $('out-flag-row');
+    flagEl.textContent = r.hogerstol;
+    flagRow.classList.toggle('yes', r.hogerstol === 'Ja');
+    flagRow.classList.toggle('no',  r.hogerstol === 'Nej');
+
+    const ul = $('out-breakdown');
+    ul.innerHTML = r.breakdown.map(b => {
+      const zero = b.pts === 0 ? ' class="zero"' : '';
+      const sign = b.pts > 0 ? '+' : '';
+      return `<li${zero}><span>${b.k}</span><span class="pts">${sign}${b.pts}</span></li>`;
+    }).join('');
+  }
+
+  document.getElementById('form').addEventListener('input', render);
+  document.getElementById('form').addEventListener('change', render);
+
+  $('btn-reset').addEventListener('click', () => {
+    document.getElementById('form').reset();
+    // reset type=number manually
+    $('f-inskolning').value = 3;
+    render();
+  });
+  $('btn-print').addEventListener('click', () => window.print());
+
+  render();
+})();
+</script>
+</body>
+</html>
